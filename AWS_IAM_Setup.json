@@ -1,0 +1,29 @@
+//----- includes the exact four permissions Snowflake requires to read files from a bucket
+//  s3:GetObject and s3:GetObjectVersion (allows Snowflake to read the files inside snowflake-training-christina-waycott)
+//  s3:ListBucket and s3:GetBucketLocation (allows Snowflake to see what files exist in the bucket and 
+//      find which AWS region the bucket lives in)
+
+// To edit a customer managed policy in the AWS IAM Console, 
+// open the policy from Policies, click Edit, update the JSON (or switch to Visual), 
+// and save it as a new policy version
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion"
+            ],
+            "Resource": "arn:aws:s3:::snowflake-training-christina-waycott/*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+            ],
+            "Resource": "arn:aws:s3:::snowflake-training-christina-waycott"
+        }
+    ]
+}
