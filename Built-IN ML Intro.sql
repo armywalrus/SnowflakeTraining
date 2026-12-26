@@ -1,4 +1,5 @@
-
+-- with forecast and anomaly detection,you have to run ​a create command to create the model
+-- The syntax for calling top insights and classification - they're inside the select statements. ​
 
 ---- Four built-in learning capabilities:
 -- 1. Forecasting
